@@ -5,7 +5,14 @@
   "action": {
     "default_popup": "index.html"
   },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
   "options_page": "index.html",
 
-  "permissions": ["storage"]
+  "permissions": ["storage", "scripting", "activeTab"]
 }
