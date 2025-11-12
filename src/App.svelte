@@ -1,19 +1,20 @@
 <script lang="ts">
     import { onMount } from "svelte";
-    let pageHTML = "Loading...";
+
+    // Reactive variable for the page HTML
+    let pageHTML: string = "Loading...";
 
     onMount(async () => {
-        const browserAPI = globalThis.browser || globalThis.chrome;
-        const [tab] = await browserAPI.tabs.query({
+        const [tab] = await browser.tabs.query({
             active: true,
             currentWindow: true,
         });
-
-        // Send message to content script to get page HTML
-        const response = await browserAPI.tabs.sendMessage(tab.id, {
-            type: "GET_PAGE_HTML",
+        const response = await browser.tabs.sendMessage(tab.id, {
+            type: "GET_EMAIL_BODY",
         });
-        pageHTML = response.html;
+
+        pageHTML = response.body;
+        console.log(response.body);
     });
 </script>
 
